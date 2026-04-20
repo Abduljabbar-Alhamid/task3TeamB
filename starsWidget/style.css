@@ -1,0 +1,85 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: #f0f0f0;
+}
+.stars-wrapper {
+  display: flex;
+  direction: ltr;
+  cursor: pointer;
+}
+
+.star {
+  position: relative;
+  width: 0;
+  height: 0;
+  margin: 20px 10px;
+  border-right: 30px solid transparent;
+  border-bottom: 21px solid #ccc; /* لون النجمة الفارغة */
+  border-left: 30px solid transparent;
+  transform: rotate(35deg);
+}
+.star:before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: -19px;
+  border-bottom: 24px solid #ccc;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  transform: rotate(-35deg);
+}
+.star:after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: -31px;
+  border-right: 30px solid transparent;
+  border-bottom: 21px solid #ccc;
+  border-left: 30px solid transparent;
+  transform: rotate(-70deg);
+}
+
+/* الألوان عند التفعيل */
+.star.active,
+.star.active:before,
+.star.active:after {
+  border-bottom-color: #14a1c1;
+}
+.star.half {
+  opacity: 0.5;
+} /* تمثيل بسيط للنصف لضمان العمل السريع */
+
+#rating-text {
+  text-align: center;
+  font-family: Arial;
+  font-size: 25px;
+  margin-top: 20px;
+}
+
+/* 1. إضافة تنعيم للحركة على النجمة */
+.star {
+  transition: transform 0.2s ease-in-out; /* تجعل التكبير يظهر بسلاسة */
+}
+
+/* 2. تأثير التكبير عند تحويم الماوس */
+.star:hover {
+  transform: rotate(35deg) scale(1.2); /* scale(1.2) تعني تكبير الحجم بنسبة 20% */
+  z-index: 10; /* لضمان ظهور النجمة المكبرة فوق جيرانها */
+}
+/* تعريف حركة الاهتزاز */
+@keyframes shake {
+    0% { transform: rotate(35deg) scale(1.2); }
+    25% { transform: rotate(40deg) scale(1.2); }
+    50% { transform: rotate(30deg) scale(1.2); }
+    75% { transform: rotate(40deg) scale(1.2); }
+    100% { transform: rotate(35deg) scale(1.2); }
+}
+
+/* كلاس يتم إضافته برمجياً لتشغيل الحركة */
+.animate-shake {
+    animation: shake 0.3s ease-in-out;
+}

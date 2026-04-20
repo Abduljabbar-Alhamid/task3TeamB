@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="clock">
+      <div class="digit" id="h1"></div>
+      <div class="digit" id="h2"></div>
+      <span>:</span>
+      <div class="digit" id="m1"></div>
+      <div class="digit" id="m2"></div>
+      <span>:</span>
+      <div class="digit" id="s1"></div>
+      <div class="digit" id="s2"></div>
+    </div>
+
+    <div class="alarm-box">
+
+      <div class="alarm-controls">
+        <input type="time" id="alarmTime">
+        <button onclick="setAlarm()">Set Alarm</button>
+      </div>
+
+      <p id="status"></p>
+
+    </div>
+  </div>
+  </div>
+  <script src="./js/main.js"></script>
+</body>
+
+</html>

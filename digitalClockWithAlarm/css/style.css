@@ -1,0 +1,219 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: #0b0a12;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* الحاوية */
+.container {
+  padding: 40px;
+  border-radius: 20px;
+
+  background: linear-gradient(145deg, #12101c, #0e0c16);
+
+  border: 1px solid rgba(180, 160, 255, 0.18);
+
+  box-shadow:
+    /* ظل خارجي عميق (depth) */
+    0 20px 45px rgba(0, 0, 0, 0.6),
+
+    /* glow أزرق */
+    0 0 15px rgba(74, 163, 255, 0.25),
+
+    /* glow زهري */
+    0 0 25px rgba(255, 79, 216, 0.18),
+
+    /* هالة ناعمة حول البوردر */
+    0 0 60px rgba(176, 38, 255, 0.12),
+
+    /* ظل داخلي خفيف (يعطي عمق) */
+    inset 0 8px 0 rgba(255, 255, 255, 0.05);
+
+  backdrop-filter: blur(8px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+/* الساعة */
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* النص (الوقت) */
+span {
+  font-size: 55px;
+  font-weight: bold;
+
+  background: linear-gradient(90deg,
+      #4aa3ff,
+      #b026ff,
+      #ff4fd8,
+      #4aa3ff);
+
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: gradientMove 4s ease infinite;
+
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* حركة الدمج */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* الرقم */
+.digit {
+  width: 50px;
+  height: 90px;
+  position: relative;
+}
+
+/* segment default */
+.segment {
+  position: absolute;
+  background: rgba(180, 160, 255, 0.08);
+  border-radius: 2px;
+  transition: 0.3s ease;
+}
+
+/* ON state (gradient + glow) */
+.segment.on {
+  background: linear-gradient(90deg, #4aa3ff, #ff4fd8);
+
+  box-shadow:
+    0 0 6px rgba(74, 163, 255, 0.4),
+    0 0 12px rgba(255, 79, 216, 0.4),
+    0 0 20px rgba(176, 38, 255, 0.25);
+}
+
+/* layout */
+.seg-a {
+  top: 0;
+  left: 10px;
+  width: 30px;
+  height: 6px;
+}
+
+.seg-b {
+  top: 5px;
+  right: 0;
+  width: 6px;
+  height: 35px;
+}
+
+.seg-c {
+  bottom: 5px;
+  right: 0;
+  width: 6px;
+  height: 35px;
+}
+
+.seg-d {
+  bottom: 0;
+  left: 10px;
+  width: 30px;
+  height: 6px;
+}
+
+.seg-e {
+  bottom: 5px;
+  left: 0;
+  width: 6px;
+  height: 35px;
+}
+
+.seg-f {
+  top: 5px;
+  left: 0;
+  width: 6px;
+  height: 35px;
+}
+
+.seg-g {
+  top: 42px;
+  left: 10px;
+  width: 30px;
+  height: 6px;
+}
+
+/* alarm */
+.alarm-box {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.alarm-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* input */
+input[type="time"] {
+  padding: 10px;
+  background: #0f0d18;
+
+  border: 1px solid rgba(180, 160, 255, 0.25);
+  border-radius: 8px;
+
+  color: #d6c8ff;
+
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* button */
+button {
+  padding: 10px 15px;
+  background: linear-gradient(90deg, #4aa3ff, #ff4fd8);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 8px;
+
+  color: #1a1625;
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+/* status */
+#status {
+  margin-top: 10px;
+  text-align: center;
+
+  background: linear-gradient(90deg, #4aa3ff, #ff4fd8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  opacity: 0.9;
+}
